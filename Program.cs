@@ -28,13 +28,13 @@ internal static class Program
 
     // 开机自启动：写入当前用户的 Run 项
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValueName = "cmd2ctrl";
+    private const string RunValueName = "MacCtrl";
 
     // 映射表从 exe 同目录的 config.ini 加载，修改后可在托盘菜单里重新加载
     private static volatile Dictionary<uint, uint> _cmdMap = new Dictionary<uint, uint>();
 
     private const string DefaultConfig =
-        "# CmdKeyMapper 配置文件\r\n" +
+        "# MacCtrl 配置文件\r\n" +
         "# 每行一个映射，格式：Cmd+按键=Ctrl+按键\r\n" +
         "# 删除某行或用 # 注释掉，即可停用该映射；未列出的 Win 组合（Win+E、Win+D 等）保持系统原样\r\n" +
         "# 修改保存后，右键托盘图标选择「重新加载配置」即可生效\r\n" +
@@ -492,7 +492,7 @@ internal static class Program
             if (_hook == IntPtr.Zero)
             {
                 Log("hook failed err=" + Marshal.GetLastWin32Error());
-                MessageBox.Show("安装键盘钩子失败，错误码 " + Marshal.GetLastWin32Error(), "CmdKeyMapper");
+                MessageBox.Show("安装键盘钩子失败，错误码 " + Marshal.GetLastWin32Error(), "MacCtrl");
                 return;
             }
             Log("start hook=" + _hook + " log=" + LogPath);
@@ -623,7 +623,7 @@ internal static class Program
         catch (Exception ex)
         {
             item.Checked = !item.Checked;
-            MessageBox.Show("设置开机自动启动失败：" + ex.Message, "CmdKeyMapper");
+            MessageBox.Show("设置开机自动启动失败：" + ex.Message, "MacCtrl");
         }
     }
 

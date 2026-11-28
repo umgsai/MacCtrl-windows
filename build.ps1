@@ -15,11 +15,11 @@ $ico = Join-Path $root 'app.ico'
 if (-not (Test-Path $ico)) { throw "Icon conversion failed: $ico" }
 
 & $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 `
-    /out:"$root\CmdKeyMapper.exe" `
+    /out:"$root\MacCtrl.exe" `
     /r:System.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
     /resource:"$icon" `
     /win32icon:"$ico" `
     "$root\Program.cs"
 
 if ($LASTEXITCODE -ne 0) { throw "Build failed with exit code $LASTEXITCODE" }
-Write-Host "Built: $root\CmdKeyMapper.exe"
+Write-Host "Built: $root\MacCtrl.exe"

@@ -1,8 +1,8 @@
-# cmd2ctrl-windows
+# MacCtrl-windows
 
 在 Windows 11 上把 Mac 键盘的 **Command (⌘)** 当作 **Ctrl** 使用：按 `⌘C` 复制、`⌘V` 粘贴、`⌘X` 剪切，习惯与 macOS 一致。
 
-> **仅支持 Windows**（基于 Win32 全局键盘钩子）。Linux 版本见 `cmd2ctrl-linux`（规划中）。
+> **仅支持 Windows**（基于 Win32 全局键盘钩子）。Linux 版本见 `MacCtrl-linux`（规划中）。
 
 ## 特性
 
@@ -40,7 +40,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```powershell
 & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" `
   /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 `
-  /out:".\CmdKeyMapper.exe" `
+  /out:".\MacCtrl.exe" `
   /r:System.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
   ".\Program.cs"
 ```
@@ -49,7 +49,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 ## 使用
 
-1. 双击 `CmdKeyMapper.exe`，托盘出现图标即生效；
+1. 双击 `MacCtrl.exe`，托盘出现图标即生效；
 2. 右键托盘图标可**启用映射**（取消勾选即暂停）、**重新加载配置**、勾选**开机自动启动**或**退出**；
 3. 修改 `config.ini` 后无需重启，点“重新加载配置”即可。
 
@@ -57,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 取消勾选托盘菜单中的“启用映射”后，程序不再改写任何按键，`Win` 完全交还系统（`Win+C` 恢复为系统行为），托盘图标同时变为灰度半透明。需要临时在游戏、远程桌面或调试场景下使用原生快捷键时，用它切换即可，无需退出程序。
 
-> `icon.png` 已在编译时内嵌进 exe，发布时只需分发 `CmdKeyMapper.exe`；`config.ini` 会在首次运行时自动生成。
+> `icon.png` 已在编译时内嵌进 exe，发布时只需分发 `MacCtrl.exe`；`config.ini` 会在首次运行时自动生成。
 
 ### 开机自动启动
 
@@ -65,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 ```
 HKCU\Software\Microsoft\Windows\CurrentVersion\Run
-  cmd2ctrl = "<exe 完整路径>"
+  MacCtrl = "<exe 完整路径>"
 ```
 
 再次点击取消勾选即删除该项（不需要管理员权限）。若把 exe 移动到新目录，菜单会自动显示为未勾选，重新勾选一次即可指向新路径。
@@ -107,8 +107,8 @@ Cmd+Y=Ctrl+Y
 
 ## 相关项目
 
-- `cmd2ctrl-linux`：Linux 下相同目标（规划中，实现方式不同：XKB 布局或 evdev/uinput）
+- `MacCtrl-linux`：Linux 下相同目标（规划中，实现方式不同：XKB 布局或 evdev/uinput）
 
 ## 诊断
 
-以 `CmdKeyMapper.exe --debug` 启动会在同目录生成 `log.txt`，记录按键事件与映射结果，便于排查问题；正常双击运行不会产生日志。
+以 `MacCtrl.exe --debug` 启动会在同目录生成 `log.txt`，记录按键事件与映射结果，便于排查问题；正常双击运行不会产生日志。
